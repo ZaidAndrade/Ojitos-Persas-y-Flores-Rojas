@@ -19,6 +19,7 @@ const MUSIC_VOLUME = 0.65;
 const MUSIC_FADE_DURATION = 700;
 let musicFadeFrame;
 let toastTimer;
+let petalResizeTimer;
 let bouquetOpened = false;
 bgMusic.volume = MUSIC_VOLUME;
 
@@ -38,11 +39,17 @@ function showToast(message) {
 }
 
 function makePetals() {
-  const count = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 42;
-  for (let index = 0; index < count; index += 1) {
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const targetCount = reducedMotion ? 0 : window.innerWidth < 768 ? 25 : 45;
+  const existingPetals = petalsField.querySelectorAll('.ambient-petal');
+  existingPetals.forEach((petal, index) => {
+    if (index >= targetCount) petal.remove();
+  });
+
+  for (let index = petalsField.querySelectorAll('.ambient-petal').length; index < targetCount; index += 1) {
     const petal = document.createElement('span');
     const size = 7 + Math.random() * 10;
-    petal.className = 'petal';
+    petal.className = 'petal ambient-petal';
     petal.style.left = `${Math.random() * 100}%`;
     configurePetal(petal, size, 14 + Math.random() * 13, -Math.random() * 25, 85, .3 + Math.random() * .4);
     petalsField.append(petal);
@@ -267,4 +274,8 @@ soundToggle.addEventListener('click', () => {
 
 applySharedDetails();
 makePetals();
+window.addEventListener('resize', () => {
+  window.clearTimeout(petalResizeTimer);
+  petalResizeTimer = window.setTimeout(makePetals, 120);
+});
 if (window.sessionStorage.getItem('flowers-unlocked') === 'true') showGift();
