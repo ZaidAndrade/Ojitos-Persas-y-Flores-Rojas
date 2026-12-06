@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#19090c">
+  <meta name="description" content="Una sorpresa privada, hecha con flores rojas para alguien especial.">
+  <title>Para alguien especial | 6 de diciembre</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="ambient-glow" aria-hidden="true"></div>
+  <div class="petal-field" id="petal-field" aria-hidden="true"></div>
+  <audio id="bg-music" src="OJITOS PERSAS - Eslabon.mp3" loop preload="auto"></audio>
+
+  <button class="sound-toggle" id="sound-toggle" type="button" aria-label="Reproducir Ojitos Persas" aria-pressed="false" title="Reproducir Ojitos Persas">
+    <svg class="sound-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path class="sound-wave" d="M15.5 8.5a5 5 0 0 1 0 7m3-10a9 9 0 0 1 0 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+  </button>
+
+  <main>
+    <section class="screen login-screen" id="login-screen" aria-labelledby="login-title">
+      <div class="login-card">
+        <div class="seal" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none"><path d="M24 7c-5.8 0-10.5 4.7-10.5 10.5 0 7.7 10.5 15 10.5 15s10.5-7.3 10.5-15C34.5 11.7 29.8 7 24 7Z" stroke="currentColor" stroke-width="1.5"/><path d="M24 12c-3.1 2.8-4.1 5.3-2.7 7.4 1.3 2 4.4 1.2 5-1.1.5-2.1-.6-4.2-2.3-6.3Zm-.5 20.5c-1.1 5-3.4 7.6-7 8.7m7-8.7c2.3 3.2 5.6 4.5 9.8 3.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <p class="eyebrow">UNA SORPRESA TE ESTÁ ESPERANDO</p>
+        <h1 id="login-title">Acceso privado:<br><em>solo para alguien</em><br>muy especial</h1>
+        <p class="login-copy">Hay algo bonito detrás de esta puerta. Solo tú puedes abrirla.</p>
+        <aside class="credential-card" aria-label="Tus credenciales de acceso">
+          <p class="credential-heading">Tus llaves secretas para entrar:</p>
+          <dl class="credential-list">
+            <div><dt>Usuario</dt><dd>preciosa</dd></div>
+            <div><dt>Contraseña</dt><dd>123</dd></div>
+          </dl>
+          <button class="credential-autofill" id="autofill-login" type="button" aria-label="Autocompletar los datos e iniciar sesión">Autocompletar datos <span aria-hidden="true">↗</span></button>
+        </aside>
+        <form id="login-form" novalidate>
+          <label for="username">Tu usuario</label>
+          <input id="username" name="username" type="text" placeholder="Ingresa tu usuario..." autocomplete="username" autocapitalize="none" required>
+          <label for="password">Tu contraseña</label>
+          <div class="password-wrap">
+            <input id="password" name="password" type="password" placeholder="Escribe tu clave" autocomplete="current-password" required>
+            <button class="reveal-password" id="reveal-password" type="button" aria-label="Mostrar contraseña" title="Mostrar contraseña">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="2.5" stroke="currentColor" stroke-width="1.5"/></svg>
+            </button>
+          </div>
+          <p class="login-error" id="login-error" role="alert" aria-live="polite"></p>
+          <button class="button button-primary login-submit" type="submit">Desbloquear mi sorpresa <span aria-hidden="true">↗</span></button>
+        </form>
+        <p class="private-note"><span aria-hidden="true">✦</span> Un pequeño secreto entre tú y yo</p>
+      </div>
+      <p class="page-signature">HECHO CON CARIÑO · 6 DIC</p>
+    </section>
+
+    <section class="screen gift-screen is-hidden" id="gift-screen" aria-labelledby="gift-title" aria-hidden="true">
+      <header class="topbar">
+        <a class="wordmark" href="#inicio" aria-label="Volver al inicio">para ti<span>.</span></a>
+        <button class="text-button logout-button" id="logout-button" type="button">Cerrar sesión <span aria-hidden="true">↗</span></button>
+      </header>
+
+      <div class="gift-content" id="inicio">
+        <p class="eyebrow reveal-item">UN DETALLE PARA RECORDAR</p>
+        <h1 class="gift-title reveal-item" id="gift-title">6 de diciembre:<br><em>porque tú mereces</em><br>todas las flores rojas<br>del mundo.</h1>
+        <p class="gift-intro reveal-item">Hoy las palabras se quedan cortas. Así que preparé algo que puedes ver florecer.</p>
+        <button class="button button-primary receive-button reveal-item" id="receive-button" type="button">Recibir mis flores <span aria-hidden="true">↓</span></button>
+
+        <div class="bouquet-stage" id="bouquet-stage" aria-label="Un ramo animado de rosas, tulipanes y peonías rojas" aria-hidden="true">
+          <div class="bouquet-halo"></div>
+          <svg class="bouquet" viewBox="0 0 460 400" role="img" aria-labelledby="bouquet-title">
+            <title id="bouquet-title">Ramo abundante de rosas, tulipanes y peonías rojas</title>
+            <defs>
+              <linearGradient id="rose-red" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e61938"/><stop offset=".52" stop-color="#b40929"/><stop offset="1" stop-color="#800013"/></linearGradient>
+              <linearGradient id="rose-light" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff7681"/><stop offset=".55" stop-color="#e61938"/><stop offset="1" stop-color="#9c0925"/></linearGradient>
+              <linearGradient id="tulip-red" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a50020"/><stop offset=".55" stop-color="#e61938"/><stop offset="1" stop-color="#f37a78"/></linearGradient>
+              <linearGradient id="peony-red" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8b001b"/><stop offset=".55" stop-color="#d71436"/><stop offset="1" stop-color="#ff747c"/></linearGradient>
+              <linearGradient id="leaf-green" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2d6a4f"/><stop offset="1" stop-color="#1b4332"/></linearGradient>
+              <linearGradient id="kraft-paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0c99a"/><stop offset=".52" stop-color="#c99a6b"/><stop offset="1" stop-color="#9c684c"/></linearGradient>
+              <linearGradient id="satin-ribbon" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff6472"/><stop offset=".48" stop-color="#c90e31"/><stop offset="1" stop-color="#730019"/></linearGradient>
+              <filter id="flower-glow" x="-45%" y="-45%" width="190%" height="190%"><feGaussianBlur stdDeviation="2.5" result="soft"/><feMerge><feMergeNode in="soft"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              <symbol id="rose-head" viewBox="0 0 90 90">
+                <path d="M45 9C56 1 68 8 67 21 81 20 86 33 77 43 86 54 77 68 64 66 61 80 48 84 39 75 28 84 15 76 17 64 4 62 1 49 10 40 1 29 9 16 22 19 24 6 37 2 45 9Z" fill="url(#rose-red)"/>
+                <path d="M45 17C55 10 65 18 59 29 72 25 78 38 65 44 77 52 67 64 56 57 55 71 40 71 40 57 28 68 17 57 29 48 16 45 19 32 32 34 25 23 35 15 45 24Z" fill="url(#rose-light)"/>
+                <path d="M44 28C54 21 64 30 56 39 68 41 65 53 54 52 51 63 38 61 39 52 28 56 24 45 35 40 29 32 36 26 44 32Z" fill="url(#rose-red)"/>
+                <path d="M43 37C52 32 59 40 51 46 57 52 49 59 43 52 36 58 29 51 37 45 32 39 37 34 43 40Z" fill="#800013"/>
+                <path d="M44 39C51 40 51 46 45 47 42 50 39 46 42 43" fill="none" stroke="#ff9a94" stroke-width="2" stroke-linecap="round"/>
+              </symbol>
+              <symbol id="tulip-head" viewBox="0 0 90 90">
+                <path d="M18 61C10 43 15 21 31 14 34 26 40 32 45 35 50 29 55 19 61 13 77 23 81 44 71 61 62 72 29 73 18 61Z" fill="url(#tulip-red)"/>
+                <path d="M20 57C17 42 21 26 31 18 35 33 39 44 46 59 37 68 26 66 20 57Z" fill="#f0505d" opacity=".92"/>
+                <path d="M45 61C48 43 52 26 61 17 73 29 76 48 68 60 62 67 52 68 45 61Z" fill="#c80b2d"/>
+                <path d="M31 19C38 34 43 46 46 61" fill="none" stroke="#ff9a91" stroke-width="2" opacity=".7"/>
+              </symbol>
+              <g id="peony-lobe"><path d="M45 49C27 42 24 22 37 12 51 16 59 32 45 49Z"/></g>
+              <symbol id="peony-head" viewBox="0 0 90 90">
+                <g fill="url(#peony-red)">
+                  <use href="#peony-lobe" transform="rotate(0 45 45)"/><use href="#peony-lobe" transform="rotate(36 45 45)"/><use href="#peony-lobe" transform="rotate(72 45 45)"/><use href="#peony-lobe" transform="rotate(108 45 45)"/><use href="#peony-lobe" transform="rotate(144 45 45)"/><use href="#peony-lobe" transform="rotate(180 45 45)"/><use href="#peony-lobe" transform="rotate(216 45 45)"/><use href="#peony-lobe" transform="rotate(252 45 45)"/><use href="#peony-lobe" transform="rotate(288 45 45)"/><use href="#peony-lobe" transform="rotate(324 45 45)"/>
+                </g>
+                <g fill="#f25366" opacity=".9"><use href="#peony-lobe" transform="translate(10 10) scale(.78) rotate(18 45 45)"/><use href="#peony-lobe" transform="translate(-5 4) scale(.72) rotate(90 45 45)"/><use href="#peony-lobe" transform="translate(5 -4) scale(.74) rotate(160 45 45)"/><use href="#peony-lobe" transform="translate(-4 -2) scale(.72) rotate(235 45 45)"/></g>
+                <circle cx="45" cy="45" r="11" fill="#54101d"/><circle cx="45" cy="45" r="6" fill="#d5a34d"/>
+                <g fill="#f7d58a"><circle cx="45" cy="35" r="1.5"/><circle cx="53" cy="40" r="1.5"/><circle cx="51" cy="50" r="1.5"/><circle cx="40" cy="53" r="1.5"/><circle cx="37" cy="42" r="1.5"/></g>
+              </symbol>
+              <g id="flower-leaf"><path d="M-36 0C-17-19 14-18 36 0 15 18-16 19-36 0Z" fill="url(#leaf-green)"/><path d="M-30 0H30" fill="none" stroke="#80a77b" stroke-width="1.6" opacity=".8"/></g>
+              <symbol id="rose-bud" viewBox="0 0 50 70"><path d="M25 62C20 49 12 42 12 30 12 16 20 7 25 5 31 10 39 19 38 31 37 44 30 51 25 62Z" fill="url(#rose-red)"/><path d="M25 10C27 22 28 36 25 54" fill="none" stroke="#ff8a8b" stroke-width="2" opacity=".7"/><path d="M13 39 5 32l11 1m21 6 8-8-12 3" fill="#286044"/></symbol>
+            </defs>
+            <path d="M57 248 230 376 403 248 345 375H115Z" fill="url(#kraft-paper)" opacity=".88"/>
+            <g fill="none" stroke="url(#leaf-green)" stroke-linecap="round" stroke-width="5">
+              <path d="M230 350Q179 264 86 174"/><path d="M230 350Q190 248 135 143"/><path d="M230 350Q211 233 190 124"/><path d="M230 350Q230 215 230 92"/><path d="M230 350Q249 235 276 122"/><path d="M230 350Q275 246 329 143"/><path d="M230 350Q300 273 382 184"/>
+            </g>
+            <g class="foliage">
+              <use href="#flower-leaf" transform="translate(132 253) rotate(28) scale(.8)"/><use href="#flower-leaf" transform="translate(157 278) rotate(205) scale(.72)"/>
+              <use href="#flower-leaf" transform="translate(166 228) rotate(210) scale(.82)"/><use href="#flower-leaf" transform="translate(194 274) rotate(24) scale(.76)"/>
+              <use href="#flower-leaf" transform="translate(203 218) rotate(205) scale(.78)"/><use href="#flower-leaf" transform="translate(246 266) rotate(18) scale(.84)"/>
+              <use href="#flower-leaf" transform="translate(259 219) rotate(22) scale(.78)"/><use href="#flower-leaf" transform="translate(292 271) rotate(205) scale(.82)"/>
+              <use href="#flower-leaf" transform="translate(318 235) rotate(22) scale(.82)"/><use href="#flower-leaf" transform="translate(340 254) rotate(198) scale(.7)"/>
+              <use href="#flower-leaf" transform="translate(105 218) rotate(198) scale(.7)"/><use href="#flower-leaf" transform="translate(367 220) rotate(18) scale(.72)"/>
+            </g>
+            <g class="bouquet-bud" transform="translate(111 115) rotate(-22)" style="--flower-delay: .12s"><use class="flower-art" href="#rose-bud" x="-25" y="-35" width="50" height="70"/></g>
+            <g class="bouquet-bud" transform="translate(356 116) rotate(18)" style="--flower-delay: .42s"><use class="flower-art" href="#rose-bud" x="-25" y="-35" width="50" height="70"/></g>
+            <g class="bouquet-flower" transform="translate(82 183) rotate(-8)" style="--flower-delay: .38s" filter="url(#flower-glow)"><use class="flower-art" href="#peony-head" x="-45" y="-45" width="90" height="90"/></g>
+            <g class="bouquet-flower" transform="translate(139 145) rotate(-7)" style="--flower-delay: .08s" filter="url(#flower-glow)"><use class="flower-art" href="#rose-head" x="-45" y="-45" width="90" height="90"/></g>
+            <g class="bouquet-flower" transform="translate(190 121) rotate(4)" style="--flower-delay: .2s" filter="url(#flower-glow)"><use class="flower-art" href="#tulip-head" x="-45" y="-45" width="90" height="90"/></g>
+            <g class="bouquet-flower" transform="translate(230 84)" style="--flower-delay: .02s" filter="url(#flower-glow)"><use class="flower-art" href="#peony-head" x="-45" y="-45" width="90" height="90"/></g>
+            <g class="bouquet-flower" transform="translate(278 117) rotate(-3)" style="--flower-delay: .28s" filter="url(#flower-glow)"><use class="flower-art" href="#tulip-head" x="-45" y="-45" width="90" height="90"/></g>
+            <g class="bouquet-flower" transform="translate(329 144) rotate(7)" style="--flower-delay: .14s" filter="url(#flower-glow)"><use class="flower-art" href="#rose-head" x="-45" y="-45" width="90" height="90"/></g>
+            <g class="bouquet-flower" transform="translate(378 183) rotate(8)" style="--flower-delay: .48s" filter="url(#flower-glow)"><use class="flower-art" href="#peony-head" x="-45" y="-45" width="90" height="90"/></g>
+            <path d="M57 248 153 369H230L144 321Z" fill="#e8c39a" opacity=".92"/><path d="M403 248 307 369H230L316 321Z" fill="#bf8e62" opacity=".95"/>
+            <path d="m91 291 66 78h14l-71-90Zm278-12-71 90h15l66-78Z" fill="#f4d8b2" opacity=".45"/>
+            <g class="satin-bow"><path d="M221 339c-29-30-54-14-47 4 5 13 26 13 54 4-21 15-32 31-16 36 15 4 23-14 23-39 0 25 8 43 23 39 16-5 5-21-16-36 28 9 49 9 54-4 7-18-18-34-47-4l-14 14-14-14Z" fill="url(#satin-ribbon)" stroke="#ff9a94" stroke-width="2"/><ellipse cx="235" cy="348" rx="13" ry="10" fill="#e61938" stroke="#ffb0a7" stroke-width="2"/><path d="M229 347q6-7 12 0" fill="none" stroke="#ffd0bd" stroke-width="1.5"/></g>
+          </svg>
+          <p class="bouquet-caption">Un ramo entero, y aun así se queda corto.</p>
+        </div>
+
+        <article class="letter" id="letter" aria-labelledby="letter-title">
+          <div class="letter-topline"><span>UNA CARTA PARA TI</span><span aria-hidden="true">✳</span></div>
+          <h2 id="letter-title">Para <span id="recipient-name">la niña de los ojitos más bonitos</span>,</h2>
+          <p class="letter-message" id="letter-message">Dicen que el 6 de diciembre se regalan flores rojas, pero la verdad es que a mí no me hace falta una fecha en el calendario para querer darte el mundo entero. Desde que llegaste, mis días tienen otro color y hasta las canciones más bonitas me recuerdan a tu mirada. Hoy quise regalarte estas flores que nunca se marchitan, para recordarte lo increíble que eres, lo mucho que iluminas mi vida y que siempre vas a merecer todo lo bonito que existe.</p>
+          <p class="letter-signoff">Con todo mi corazón,<br><span id="sender-name">alguien que te adora</span> <span class="heart" aria-label="con amor">♥</span></p>
+          <button class="text-button personalize-button" id="personalize-button" type="button"><span aria-hidden="true">✎</span> Personalizar para alguien</button>
+        </article>
+      </div>
+      <footer class="gift-footer">HECHO PARA FLORECER · 6 DE DICIEMBRE</footer>
+    </section>
+  </main>
+
+  <dialog class="personalize-dialog" id="personalize-dialog" aria-labelledby="dialog-title">
+    <form class="personalize-form" id="personalize-form">
+      <div class="dialog-heading"><div><p class="eyebrow">HAZLA TUYA</p><h2 id="dialog-title">Personaliza la carta</h2></div><button class="icon-button" id="close-dialog" type="button" aria-label="Cerrar"><span aria-hidden="true">×</span></button></div>
+      <label for="share-recipient">Para</label>
+      <input id="share-recipient" name="para" type="text" placeholder="Nombre de quien recibe" maxlength="50">
+      <label for="share-sender">De</label>
+      <input id="share-sender" name="de" type="text" placeholder="Tu nombre" maxlength="50">
+      <label for="share-message">Dedicatoria</label>
+      <textarea id="share-message" name="msg" rows="4" maxlength="500" placeholder="Escribe algo que le haga sonreír..."></textarea>
+      <p class="dialog-hint">El enlace incluirá la dedicatoria y dará acceso a la sorpresa.</p>
+      <button class="button button-primary dialog-submit" type="submit">Crear enlace <span aria-hidden="true">↗</span></button>
+      <button class="button button-secondary copy-button is-hidden" id="copy-link" type="button"><span aria-hidden="true">▢</span> Copiar enlace para compartir</button>
+      <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
